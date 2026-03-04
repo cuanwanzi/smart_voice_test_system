@@ -1,0 +1,5 @@
+# Model configuration
+
+models:
+  - name: example
+    path: /path/to/model
