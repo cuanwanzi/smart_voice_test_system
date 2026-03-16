@@ -7,3 +7,6 @@ matplotlib>=3.3.4
 sounddevice
 soundfile
 numpy
+
+# 其他核心模块依赖
+jieba
