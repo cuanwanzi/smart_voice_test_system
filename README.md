@@ -198,5 +198,3 @@ pytest -q
  - `modules/`：功能模块（语音、车辆、测试生成等），提供可替换适配器。
  - `data/`：测试用例、音频、模型与报告存储。
  - `tests/`：单元与集成测试，用于持续验证。
-
-如果你希望我为 `tests/` 添加针对 DeepSeek 规则生成器的具体测试用例，我可以现在创建 `tests/test_deepseek_rule_generator.py` 并实现模拟客户端与断言。
