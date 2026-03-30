@@ -22,17 +22,7 @@ smart_voice_test_system/
 │   │   ├── enhanced_rule_engine.py    # 规则学习引擎、候选规则、审核流程
 │   │   └── enhanced_test_controller.py# 基于规则学习的增强控制器（人工审核集成）
 │   │
-│   ├── test_controller.py             # 测试主控制器（Hybrid 混合控制器）
-│   │   ├── RuleEngine                  # 规则引擎
-│   │   ├── LightAIModel                # 轻量AI模型
-│   │   ├── DecisionRouter              # 决策路由
-│   │   └── ContextManager              # 上下文管理
-│   │
-│   ├── test_manager.py                  # 测试管理器（确定性执行层）
-│   │   ├── StateMachine                 # 状态机
-│   │   ├── ExecutionRuleEngine          # 执行规则引擎
-│   │   ├── AssertionLibrary             # 断言库
-│   │   └── ScriptExecutor               # 脚本执行器
+│   ├── unified_test_executor.py        # 测试控制器+管理器
 │   │
 │   └── result_analyzer.py             # 结果分析器（增强分析层）
 │       ├── PatternRecognizer             # 模式识别
