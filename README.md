@@ -170,23 +170,15 @@ smart_voice_test_system/
 └── README.md                             # 项目说明（本文件）
 
 运行与示例
- - 本仓库包含一个混合测试控制器（`core/test_controller.py`）和一个增强版学习控制器（`core/enhanced/enhanced_test_controller.py`）。
- - 若要本地运行 GUI 或演示程序，请使用项目根目录下的 `run.py`（根据实际环境调整 Python 路径）。
- - 常用命令示例：
 
-```powershell
-# 进入项目目录
-cd E:\smart_voice_test_system
+# 生成输入数据
+python excel_to_json.py input.excel 
 
 # 安装依赖
 pip install -r requirements.txt
 
 # 运行演示/GUI（Windows）
-python run.py
-
-# 运行测试套件
-pytest -q
-```
+python test_gui.py
 
 测试说明
  - 单元测试位于 `tests/`，包含生成模块、语音模块、车辆协议和集成测试。

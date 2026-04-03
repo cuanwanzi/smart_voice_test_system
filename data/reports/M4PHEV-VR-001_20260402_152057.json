@@ -1,0 +1,328 @@
+{
+  "case_id": "M4PHEV-VR-001",
+  "case_name": "免唤醒--语音输入‘你好风行’可唤醒语助",
+  "status": "failed",
+  "start_time": "2026-04-02T15:20:47.597026",
+  "end_time": "2026-04-02T15:20:57.359261",
+  "duration": 9.762,
+  "execution_id": "083d8f27-137f-4a53-a9be-82f49d792910",
+  "total_steps": 1,
+  "success_steps": 2,
+  "failed_steps": 0,
+  "skipped_steps": 0,
+  "total_assertions": 2,
+  "passed_assertions": 2,
+  "step_results": [
+    {
+      "step_id": 0,
+      "step_name": "步骤1",
+      "step_type": "voice_output",
+      "action": "‘你好风行’",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:47.597026",
+      "end_time": "2026-04-02T15:20:52.560427",
+      "duration": 4.963,
+      "input_data": {
+        "name": "步骤1",
+        "type": "voice_output",
+        "description": "语音输入‘你好风行’",
+        "action": "‘你好风行’",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "步骤1执行成功"
+          }
+        ],
+        "tts_text": "语音输入‘你好风行’",
+        "tts_voice": "xiaoyun",
+        "wait_for_complete": true
+      },
+      "output_data": {
+        "success": true,
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "play_duration": 2.03
+      },
+      "error_message": null,
+      "decision_mode": "voice",
+      "decision_confidence": 0.95,
+      "assertion_results": [
+        {
+          "type": "is_true",
+          "expected": null,
+          "actual": true,
+          "passed": true,
+          "message": "步骤1执行成功",
+          "actual_path": "success"
+        }
+      ],
+      "retry_count": 0,
+      "voice_data": {
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "play_duration": 2.03
+      },
+      "asr_result": {},
+      "tts_result": {
+        "success": true,
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "duration": 2.03,
+        "audio_size": 64960,
+        "played": true
+      }
+    },
+    {
+      "step_id": 0,
+      "step_name": "步骤1",
+      "step_type": "voice_output",
+      "action": "‘你好风行’",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:52.566420",
+      "end_time": "2026-04-02T15:20:57.351259",
+      "duration": 4.785,
+      "input_data": {
+        "name": "步骤1",
+        "type": "voice_output",
+        "description": "语音输入‘你好风行’",
+        "action": "‘你好风行’",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "步骤1执行成功"
+          }
+        ],
+        "tts_text": "语音输入‘你好风行’",
+        "tts_voice": "xiaoyun",
+        "wait_for_complete": true
+      },
+      "output_data": {
+        "success": true,
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "play_duration": 2.03
+      },
+      "error_message": null,
+      "decision_mode": "voice",
+      "decision_confidence": 0.95,
+      "assertion_results": [
+        {
+          "type": "is_true",
+          "expected": null,
+          "actual": true,
+          "passed": true,
+          "message": "步骤1执行成功",
+          "actual_path": "success"
+        }
+      ],
+      "retry_count": 0,
+      "voice_data": {
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "play_duration": 2.03
+      },
+      "asr_result": {},
+      "tts_result": {
+        "success": true,
+        "text": "语音输入‘你好风行’",
+        "voice": "xiaoyun",
+        "duration": 2.03,
+        "audio_size": 64960,
+        "played": true
+      }
+    }
+  ],
+  "precondition_results": [
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:47.597026",
+      "end_time": "2026-04-02T15:20:47.597026",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "前置条件: 语助可正常使用"
+          }
+        ]
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:47.597026",
+      "end_time": "2026-04-02T15:20:47.597026",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "前置条件: 当前处于任意界面"
+          }
+        ]
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:52.566420",
+      "end_time": "2026-04-02T15:20:52.566420",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "前置条件: 语助可正常使用"
+          }
+        ]
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T15:20:52.566420",
+      "end_time": "2026-04-02T15:20:52.566420",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check",
+        "assertions": [
+          {
+            "type": "is_true",
+            "actual": "success",
+            "message": "前置条件: 当前处于任意界面"
+          }
+        ]
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "verification_results": [
+    {
+      "expected": true,
+      "passed": false,
+      "actual": null,
+      "state": null
+    },
+    {
+      "expected": {
+        "type": "voice_verify",
+        "description": "打开语音助手聆听界面并伴有语音TTS‘在那 | 来啦 | 有什么可以帮您 | 请吩咐’",
+        "expect": "打开语音助手聆听界面并伴有语音TTS‘在那 | 来啦 | 有什么可以帮您 | 请吩咐’"
+      },
+      "passed": true
+    },
+    {
+      "expected": true,
+      "passed": false,
+      "actual": null,
+      "state": null
+    },
+    {
+      "expected": {
+        "type": "voice_verify",
+        "description": "打开语音助手聆听界面并伴有语音TTS‘在那 | 来啦 | 有什么可以帮您 | 请吩咐’",
+        "expect": "打开语音助手聆听界面并伴有语音TTS‘在那 | 来啦 | 有什么可以帮您 | 请吩咐’"
+      },
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {
+    "total": 2,
+    "success": 2,
+    "failed": 0,
+    "types": {
+      "voice_output": {
+        "total": 2,
+        "success": 2
+      }
+    }
+  }
+}

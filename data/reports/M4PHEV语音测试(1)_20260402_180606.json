@@ -1,0 +1,246 @@
+{
+  "case_id": "M4PHEV-VR-001",
+  "case_name": "免唤醒--语音输入‘你好风行’可唤醒语助",
+  "status": "failed",
+  "start_time": "2026-04-02T18:06:06.857699",
+  "end_time": "2026-04-02T18:06:06.864699",
+  "duration": 0.007,
+  "execution_id": "00390c89-0c9c-4992-b086-583be3d35d49",
+  "total_steps": 1,
+  "success_steps": 0,
+  "failed_steps": 2,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [
+    {
+      "step_id": 0,
+      "step_name": "步骤1",
+      "step_type": "voice_dialogue",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-02T18:06:06.858699",
+      "end_time": "2026-04-02T18:06:06.858699",
+      "duration": 0.0,
+      "input_data": {
+        "step_index": 0,
+        "name": "步骤1",
+        "type": "voice_dialogue",
+        "description": "语音输入‘你好风行’",
+        "tts_text": "你好风行",
+        "tts_voice": "xiaoyun",
+        "expected_response": "你好风行",
+        "wait_for_response": 3.0,
+        "response_duration": 5.0,
+        "confidence_threshold": 0.7
+      },
+      "output_data": {},
+      "error_message": "对话轮次配置为空",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "步骤1",
+      "step_type": "voice_dialogue",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-02T18:06:06.862699",
+      "end_time": "2026-04-02T18:06:06.864699",
+      "duration": 0.002,
+      "input_data": {
+        "step_index": 0,
+        "name": "步骤1",
+        "type": "voice_dialogue",
+        "description": "语音输入‘你好风行’",
+        "tts_text": "你好风行",
+        "tts_voice": "xiaoyun",
+        "expected_response": "你好风行",
+        "wait_for_response": 3.0,
+        "response_duration": 5.0,
+        "confidence_threshold": 0.7
+      },
+      "output_data": {},
+      "error_message": "对话轮次配置为空",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "precondition_results": [
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T18:06:06.858699",
+      "end_time": "2026-04-02T18:06:06.858699",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T18:06:06.858699",
+      "end_time": "2026-04-02T18:06:06.858699",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T18:06:06.862699",
+      "end_time": "2026-04-02T18:06:06.862699",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T18:06:06.862699",
+      "end_time": "2026-04-02T18:06:06.862699",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "verification_results": [],
+  "errors": [
+    {
+      "type": "step_failed",
+      "step": 0,
+      "message": "对话轮次配置为空",
+      "timestamp": "2026-04-02T18:06:06.859699"
+    },
+    {
+      "type": "step_failed",
+      "step": 0,
+      "message": "对话轮次配置为空",
+      "timestamp": "2026-04-02T18:06:06.864699"
+    }
+  ],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {
+    "total": 2,
+    "success": 0,
+    "failed": 2,
+    "types": {
+      "voice_dialogue": {
+        "total": 2,
+        "success": 0
+      }
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T18:06:02.838153"
+    },
+    {
+      "attempt": 2,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T18:06:04.854341"
+    },
+    {
+      "attempt": 3,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T18:06:06.872707"
+    }
+  ]
+}

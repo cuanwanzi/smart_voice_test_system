@@ -1,0 +1,140 @@
+{
+  "case_id": "M4PHEV-VR-001",
+  "case_name": "免唤醒--语音输入‘你好风行’可唤醒语助",
+  "status": "failed",
+  "start_time": "2026-04-02T16:32:18.948762",
+  "end_time": "2026-04-02T16:32:18.951769",
+  "duration": 0.003,
+  "execution_id": "c25c6f54-97c1-47b5-ab60-430bdfb0f673",
+  "total_steps": 0,
+  "success_steps": 0,
+  "failed_steps": 0,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [],
+  "precondition_results": [
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:18.948762",
+      "end_time": "2026-04-02T16:32:18.948762",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:18.948762",
+      "end_time": "2026-04-02T16:32:18.948762",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:18.951769",
+      "end_time": "2026-04-02T16:32:18.951769",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:18.951769",
+      "end_time": "2026-04-02T16:32:18.951769",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "verification_results": [],
+  "errors": [],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {}
+}

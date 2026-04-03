@@ -1,0 +1,128 @@
+{
+  "case_id": "VOICE_002",
+  "case_name": "语音输出测试",
+  "status": "failed",
+  "start_time": "2026-04-01T15:32:52.339737",
+  "end_time": "2026-04-01T15:32:54.293989",
+  "duration": 1.954,
+  "execution_id": "e14e653f-4f86-42b5-bb74-ba3dc295ec85",
+  "total_steps": 1,
+  "success_steps": 0,
+  "failed_steps": 3,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [
+    {
+      "step_id": 0,
+      "step_name": "TTS播报",
+      "step_type": "voice_output",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:32:52.339737",
+      "end_time": "2026-04-01T15:32:52.886573",
+      "duration": 0.547,
+      "input_data": {
+        "name": "TTS播报",
+        "type": "voice_output",
+        "tts_text": "欢迎使用智能语音测试系统",
+        "tts_voice": "xiaoyun"
+      },
+      "output_data": {},
+      "error_message": "TTS合成失败: None",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "TTS播报",
+      "step_type": "voice_output",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:32:52.887574",
+      "end_time": "2026-04-01T15:32:53.666907",
+      "duration": 0.779,
+      "input_data": {
+        "name": "TTS播报",
+        "type": "voice_output",
+        "tts_text": "欢迎使用智能语音测试系统",
+        "tts_voice": "xiaoyun"
+      },
+      "output_data": {},
+      "error_message": "TTS合成失败: None",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "TTS播报",
+      "step_type": "voice_output",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:32:53.668898",
+      "end_time": "2026-04-01T15:32:54.293989",
+      "duration": 0.625,
+      "input_data": {
+        "name": "TTS播报",
+        "type": "voice_output",
+        "tts_text": "欢迎使用智能语音测试系统",
+        "tts_voice": "xiaoyun"
+      },
+      "output_data": {},
+      "error_message": "TTS合成失败: None",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "precondition_results": [],
+  "verification_results": [],
+  "errors": [
+    {
+      "type": "step_failed",
+      "step": 0,
+      "message": "TTS合成失败: None",
+      "timestamp": "2026-04-01T15:32:52.886573"
+    },
+    {
+      "type": "step_failed",
+      "step": 0,
+      "message": "TTS合成失败: None",
+      "timestamp": "2026-04-01T15:32:53.667898"
+    },
+    {
+      "type": "step_failed",
+      "step": 0,
+      "message": "TTS合成失败: None",
+      "timestamp": "2026-04-01T15:32:54.293989"
+    }
+  ],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {
+    "total": 3,
+    "success": 0,
+    "failed": 3,
+    "types": {
+      "voice_output": {
+        "total": 3,
+        "success": 0
+      }
+    }
+  }
+}

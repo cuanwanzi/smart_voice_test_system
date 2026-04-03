@@ -3,7 +3,7 @@ import json
 import asyncio
 from datetime import datetime
 
-from deepseek_client import DeepSeekClient
+from .deepseek_client import DeepSeekClient
 
 class DeepSeekAIModel:
     """基于DeepSeek API的轻量AI模型"""

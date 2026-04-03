@@ -1,0 +1,212 @@
+{
+  "case_id": "VOICE_001",
+  "case_name": "语音输入测试",
+  "status": "failed",
+  "start_time": "2026-04-01T15:50:57.137080",
+  "end_time": "2026-04-01T15:51:54.820006",
+  "duration": 57.683,
+  "execution_id": "92a8ce6d-76ee-4d58-aad3-fd4483738862",
+  "total_steps": 2,
+  "success_steps": 3,
+  "failed_steps": 3,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [
+    {
+      "step_id": 0,
+      "step_name": "等待系统就绪",
+      "step_type": "wait",
+      "action": "unknown",
+      "status": "success",
+      "start_time": "2026-04-01T15:50:59.142841",
+      "end_time": "2026-04-01T15:51:01.143667",
+      "duration": 2.001,
+      "input_data": {
+        "name": "等待系统就绪",
+        "type": "wait",
+        "time": 2
+      },
+      "output_data": {
+        "success": true,
+        "waited": 2
+      },
+      "error_message": null,
+      "decision_mode": "rule",
+      "decision_confidence": 1.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "语音输入",
+      "step_type": "voice_input",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:51:01.144672",
+      "end_time": "2026-04-01T15:51:14.581700",
+      "duration": 13.437,
+      "input_data": {
+        "name": "语音输入",
+        "type": "voice_input",
+        "duration": 3,
+        "expected_text": "打开空调",
+        "confidence_threshold": 0.7
+      },
+      "output_data": {},
+      "error_message": "语音输入失败，已重试3次: 识别置信度过低: 0.00 < 0.7",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "等待系统就绪",
+      "step_type": "wait",
+      "action": "unknown",
+      "status": "success",
+      "start_time": "2026-04-01T15:51:14.582699",
+      "end_time": "2026-04-01T15:51:16.583701",
+      "duration": 2.001,
+      "input_data": {
+        "name": "等待系统就绪",
+        "type": "wait",
+        "time": 2
+      },
+      "output_data": {
+        "success": true,
+        "waited": 2
+      },
+      "error_message": null,
+      "decision_mode": "rule",
+      "decision_confidence": 1.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "语音输入",
+      "step_type": "voice_input",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:51:16.584741",
+      "end_time": "2026-04-01T15:51:36.390319",
+      "duration": 19.806,
+      "input_data": {
+        "name": "语音输入",
+        "type": "voice_input",
+        "duration": 3,
+        "expected_text": "打开空调",
+        "confidence_threshold": 0.7
+      },
+      "output_data": {},
+      "error_message": "语音输入失败，已重试3次: 识别文本不匹配: 期望'打开空调', 实际'在最后。'",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "等待系统就绪",
+      "step_type": "wait",
+      "action": "unknown",
+      "status": "success",
+      "start_time": "2026-04-01T15:51:36.391321",
+      "end_time": "2026-04-01T15:51:38.391719",
+      "duration": 2.0,
+      "input_data": {
+        "name": "等待系统就绪",
+        "type": "wait",
+        "time": 2
+      },
+      "output_data": {
+        "success": true,
+        "waited": 2
+      },
+      "error_message": null,
+      "decision_mode": "rule",
+      "decision_confidence": 1.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "语音输入",
+      "step_type": "voice_input",
+      "action": "unknown",
+      "status": "failed",
+      "start_time": "2026-04-01T15:51:38.394972",
+      "end_time": "2026-04-01T15:51:54.820006",
+      "duration": 16.425,
+      "input_data": {
+        "name": "语音输入",
+        "type": "voice_input",
+        "duration": 3,
+        "expected_text": "打开空调",
+        "confidence_threshold": 0.7
+      },
+      "output_data": {},
+      "error_message": "语音输入失败，已重试3次: 识别文本不匹配: 期望'打开空调', 实际'小肥人。'",
+      "decision_mode": null,
+      "decision_confidence": 0.0,
+      "assertion_results": [],
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "precondition_results": [],
+  "verification_results": [],
+  "errors": [
+    {
+      "type": "step_failed",
+      "step": 1,
+      "message": "语音输入失败，已重试3次: 识别置信度过低: 0.00 < 0.7",
+      "timestamp": "2026-04-01T15:51:14.582699"
+    },
+    {
+      "type": "step_failed",
+      "step": 1,
+      "message": "语音输入失败，已重试3次: 识别文本不匹配: 期望'打开空调', 实际'在最后。'",
+      "timestamp": "2026-04-01T15:51:36.390409"
+    },
+    {
+      "type": "step_failed",
+      "step": 1,
+      "message": "语音输入失败，已重试3次: 识别文本不匹配: 期望'打开空调', 实际'小肥人。'",
+      "timestamp": "2026-04-01T15:51:54.820006"
+    }
+  ],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {
+    "total": 3,
+    "success": 0,
+    "failed": 3,
+    "types": {
+      "voice_input": {
+        "total": 3,
+        "success": 0
+      }
+    }
+  }
+}

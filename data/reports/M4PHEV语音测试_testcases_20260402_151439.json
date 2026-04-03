@@ -1,0 +1,23 @@
+{
+  "case_id": "M4PHEV语音测试_testcases",
+  "case_name": "M4PHEV语音测试_testcases",
+  "status": "failed",
+  "start_time": "2026-04-02T15:14:39.689648",
+  "end_time": "2026-04-02T15:14:39.692702",
+  "duration": 0.003,
+  "execution_id": "ddef07f5-c7da-4d63-ae9e-c5b19981dac1",
+  "total_steps": 0,
+  "success_steps": 0,
+  "failed_steps": 0,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [],
+  "precondition_results": [],
+  "verification_results": [],
+  "errors": [],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {}
+}

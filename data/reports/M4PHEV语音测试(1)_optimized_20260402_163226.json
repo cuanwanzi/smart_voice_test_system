@@ -1,0 +1,160 @@
+{
+  "case_id": "M4PHEV-VR-001",
+  "case_name": "免唤醒--语音输入‘你好风行’可唤醒语助",
+  "status": "failed",
+  "start_time": "2026-04-02T16:32:26.004903",
+  "end_time": "2026-04-02T16:32:26.024242",
+  "duration": 0.019,
+  "execution_id": "73ef300d-79b8-45d2-a530-ce8a5330c503",
+  "total_steps": 0,
+  "success_steps": 0,
+  "failed_steps": 0,
+  "skipped_steps": 0,
+  "total_assertions": 0,
+  "passed_assertions": 0,
+  "step_results": [],
+  "precondition_results": [
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:26.020241",
+      "end_time": "2026-04-02T16:32:26.020241",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:26.020241",
+      "end_time": "2026-04-02T16:32:26.020241",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 0,
+      "step_name": "语助可正常使用",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:26.024242",
+      "end_time": "2026-04-02T16:32:26.024242",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "语助可正常使用",
+        "description": "语助可正常使用",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    },
+    {
+      "step_id": 1,
+      "step_name": "当前处于任意界面",
+      "step_type": "precondition",
+      "action": "check",
+      "status": "success",
+      "start_time": "2026-04-02T16:32:26.024242",
+      "end_time": "2026-04-02T16:32:26.024242",
+      "duration": 0.0,
+      "input_data": {
+        "type": "precondition",
+        "name": "当前处于任意界面",
+        "description": "当前处于任意界面",
+        "action": "check"
+      },
+      "output_data": {
+        "success": true,
+        "checked": "",
+        "condition": ""
+      },
+      "error_message": null,
+      "decision_mode": "hybrid",
+      "decision_confidence": 0.8,
+      "assertion_results": {},
+      "retry_count": 0,
+      "voice_data": {},
+      "asr_result": {},
+      "tts_result": {}
+    }
+  ],
+  "verification_results": [],
+  "errors": [],
+  "ai_stats": {},
+  "rule_stats": {},
+  "learning_stats": {},
+  "voice_stats": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T16:32:16.941088"
+    },
+    {
+      "attempt": 2,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T16:32:18.954762"
+    },
+    {
+      "attempt": 3,
+      "success": false,
+      "error": null,
+      "timestamp": "2026-04-02T16:32:26.025241"
+    }
+  ]
+}
