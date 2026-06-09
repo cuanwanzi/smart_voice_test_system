@@ -531,8 +531,8 @@ class OptimizedExcelConverter:
                     'description': '录制系统TTS播报并通过ASR识别验证',
                     'expected_tts': tts_configs[0] if len(tts_configs) == 1 else tts_configs,
                     'confidence_threshold': 0.7,
-                    'wait_for_tts': True,
-                    'max_wait_time': 5.0,
+                    'wait_for_tts': False,
+                    'max_wait_time': 0.5,
                     'recording_duration': 5.0,
                     'match_any_part': True,
                     'min_matches': 1

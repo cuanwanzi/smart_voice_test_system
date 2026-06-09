@@ -286,6 +286,19 @@ class TestUnifiedTestExecutor:
         # 正则断言
         assert executor._assert('regex', "abc123", r"\d+") is True
         assert executor._assert('regex', "abc", r"\d+") is False
+
+    def test_flexible_text_match_short_variation(self, executor):
+        """测试短文本相似度匹配"""
+        matched, info = executor._flexible_text_match("来了", "来啦", fuzzy=True, threshold=0.7)
+        assert matched is True
+        assert info['match_type'] == 'short_edit_distance'
+
+        matched, info = executor._flexible_text_match("你好，风行", "你好风行", fuzzy=True, threshold=0.7)
+        assert matched is True
+        assert info['match_type'] in {'cleaned', 'exact', 'similarity'}
+
+        matched, info = executor._flexible_text_match("在那", "来啦", fuzzy=True, threshold=0.7)
+        assert matched is False
     
     def test_hook_registration(self, executor):
         """测试钩子注册"""

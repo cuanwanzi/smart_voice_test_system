@@ -168,13 +168,25 @@ class SpeechController:
             # 播放语音
             if play and result.audio_data:
                 try:
-                    await asyncio.to_thread(self.tts_client.play, result.audio_data)
+                    played = await asyncio.to_thread(self.tts_client.play, result.audio_data)
                     logger.info(f"TTS播放完成")
-                    output['played'] = True
+                    output['played'] = bool(played)
+                    if not played:
+                        output['play_error'] = 'TTS播放接口返回失败'
                 except Exception as play_error:
                     logger.error(f"TTS播放失败: {play_error}")
                     output['played'] = False
                     output['play_error'] = str(play_error)
+                    return {
+                        'success': False,
+                        'error': f'TTS播放失败: {play_error}',
+                        'text': text,
+                        'voice': voice,
+                        'duration': output.get('duration'),
+                        'audio_size': output.get('audio_size'),
+                        'played': False,
+                        'play_error': str(play_error)
+                    }
             
             if self.on_synthesis:
                 self.on_synthesis(output)

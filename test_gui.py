@@ -27,7 +27,7 @@ for dir_name in ['logs', 'test_results', 'reports', 'audio', 'config', 'test_cas
 
 # 导入测试框架
 try:
-    from complete_integration import VoiceTestFramework, create_sample_test_cases
+    from complete_integration import VoiceTestFramework, create_sample_test_cases, StepStatus
     FRAMEWORK_AVAILABLE = True
     print("✅ 成功导入测试框架")
 except ImportError as e:
@@ -154,6 +154,7 @@ class TestGUI:
         self.is_running = False
         self.current_test_files = []
         self.test_cases_cache = []
+        self.test_case_map = {}
         self.current_results = []
         
         # 配置存储
@@ -675,6 +676,7 @@ class TestGUI:
             return
         
         self.test_cases_cache = []
+        self.test_case_map = {}
         
         for root, dirs, files in os.walk(test_dir):
             for file in files:
@@ -687,17 +689,19 @@ class TestGUI:
                             data = json.load(f)
                             cases = data if isinstance(data, list) else [data]
                             
-                            for case in cases:
+                            for index, case in enumerate(cases):
                                 case['_file'] = rel_path
                                 case['_file_path'] = file_path
+                                item_id = f"case_{rel_path.replace(os.sep, '_')}_{index}"
+                                case['_item_id'] = item_id
                                 self.test_cases_cache.append(case)
+                                self.test_case_map[item_id] = case
                                 
                                 if 'step_validation_pairs' in case:
                                     steps_count = len(case.get('step_validation_pairs', []))
                                 else:
                                     steps_count = len(case.get('steps', []))
                                 
-                                item_id = f"case_{case.get('case_id', file)}"
                                 self.test_tree.insert("", "end", item_id, 
                                                      text=case.get('case_id', ''),
                                                      values=(
@@ -745,10 +749,9 @@ class TestGUI:
             self.step_tree.delete(item)
         
         item_id = selection[0]
-        for case in self.test_cases_cache:
-            if f"case_{case.get('case_id')}" == item_id:
-                self._display_case_steps(case)
-                break
+        case = self.test_case_map.get(item_id)
+        if case:
+            self._display_case_steps(case)
     
     def _display_case_steps(self, case: Dict):
         """显示用例步骤"""
@@ -880,10 +883,9 @@ class TestGUI:
         
         selected_cases = []
         for item in selected:
-            for case in self.test_cases_cache:
-                if f"case_{case.get('case_id')}" == item:
-                    selected_cases.append(case)
-                    break
+            case = self.test_case_map.get(item)
+            if case:
+                selected_cases.append(case)
         
         if not selected_cases:
             messagebox.showwarning("提示", "未找到选中的测试文件")
@@ -893,6 +895,20 @@ class TestGUI:
         self._set_running_state(True)
         
         self.log(f"开始执行 {len(selected_cases)} 个选中的测试用例", "INFO")
+        
+        def on_error(error):
+            self.is_running = False
+            self._set_running_state(False)
+            self.log(f"测试执行异常: {error}", "ERROR")
+        
+        async def run():
+            results = []
+            for case in selected_cases:
+                file_path = case.get('_file_path')
+                if file_path:
+                    result = await self.framework.run_single_file(file_path, case_id=case.get('case_id'))
+                    results.append((case.get('_item_id'), result))
+            return results
         
         def on_complete(results):
             self.is_running = False
@@ -905,60 +921,54 @@ class TestGUI:
             if not isinstance(results, (list, tuple)):
                 results = [results] if results else []
             
-            passed = sum(1 for r in results if r and hasattr(r, 'is_success') and r.is_success())
-            self.log(f"选中测试执行完成: 通过={passed}/{len(results)}", "SUCCESS")
-            self._update_tree_with_results(results)
-        
-        def on_error(error):
-            self.is_running = False
-            self._set_running_state(False)
-            self.log(f"测试执行异常: {error}", "ERROR")
-        
-        async def run():
-            results = []
-            for case in selected_cases:
-                file_path = case.get('_file_path')
-                if file_path:
-                    result = await self.framework.run_single_file(file_path)
-                    results.append(result)
-            return results
+            selected_items = [item_id for item_id, _ in results]
+            result_objects = [result for _, result in results]
+            passed = sum(1 for r in result_objects if r and hasattr(r, 'is_success') and r.is_success())
+            self.log(f"选中测试执行完成: 通过={passed}/{len(result_objects)}", "SUCCESS")
+            self._update_tree_with_results(result_objects, selected_items=selected_items)
         
         self.async_helper.run_coro(run(), on_complete, on_error)
     
-    def _update_tree_with_results(self, results):
+    def _update_tree_with_results(self, results, selected_items=None):
         """更新树形列表中的结果"""
         if not results:
             return
         
-        items = self.test_tree.get_children()
+        if selected_items:
+            item_ids = selected_items
+        else:
+            item_ids = list(self.test_tree.get_children())
         
-        if not items:
+        if not item_ids:
             return
         
         for i, result in enumerate(results):
-            if result and i < len(items):
-                item = items[i]
-                if hasattr(result, 'status'):
-                    if hasattr(result.status, 'value'):
-                        if result.status.value in ['success', 'SUCCESS']:
-                            status = "✅ 通过"
-                        elif result.status.value in ['failed', 'FAILED']:
-                            status = "❌ 失败"
-                        else:
-                            status = result.status.value
+            if result is None:
+                continue
+            if i >= len(item_ids):
+                break
+            item = item_ids[i]
+            if hasattr(result, 'status'):
+                if hasattr(result.status, 'value'):
+                    if result.status.value in ['success', 'SUCCESS']:
+                        status = "✅ 通过"
+                    elif result.status.value in ['failed', 'FAILED']:
+                        status = "❌ 失败"
                     else:
-                        status = "✅ 通过" if result.is_success() else "❌ 失败"
+                        status = result.status.value
                 else:
                     status = "✅ 通过" if result.is_success() else "❌ 失败"
-                
-                duration = f"{result.duration:.2f}" if hasattr(result, 'duration') else ""
-                retry = str(getattr(result, 'retry_count', 0))
-                
-                self.test_tree.set(item, 'status', status)
-                self.test_tree.set(item, 'duration', duration)
-                self.test_tree.set(item, 'retry', retry)
-                
-                self._update_step_details(result)
+            else:
+                status = "✅ 通过" if result.is_success() else "❌ 失败"
+            
+            duration = f"{result.duration:.2f}" if hasattr(result, 'duration') else ""
+            retry = str(getattr(result, 'retry_count', 0))
+            
+            self.test_tree.set(item, 'status', status)
+            self.test_tree.set(item, 'duration', duration)
+            self.test_tree.set(item, 'retry', retry)
+            
+            self._update_step_details(result)
     
     def _update_step_details(self, result):
         """更新步骤详情"""

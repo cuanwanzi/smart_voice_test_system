@@ -497,16 +497,23 @@ class VoiceTestFramework:
         
         return test_files
     
-    def load_test_case(self, file_path: Path) -> Optional[Dict]:
-        """加载单个测试用例文件 - 支持 step_validation_pairs 格式"""
+    def load_test_case(self, file_path: Path, case_id: str = None) -> Optional[Dict]:
+        """加载单个测试用例文件 - 支持指定 case_id 和 step_validation_pairs 格式"""
         try:
             with open(file_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
             
             if isinstance(data, list):
-                if len(data) > 0 and isinstance(data[0], dict):
-                    test_case = data[0]
+                if case_id:
+                    found = next((item for item in data if isinstance(item, dict) and item.get('case_id') == case_id), None)
+                    if found:
+                        test_case = found
+                    else:
+                        logger.warning(f"未在文件 {file_path.name} 中找到 case_id={case_id}，将使用第一条用例")
+                        test_case = next((item for item in data if isinstance(item, dict)), None)
                 else:
+                    test_case = next((item for item in data if isinstance(item, dict)), None)
+                if not test_case:
                     test_case = {
                         'case_id': file_path.stem,
                         'name': file_path.stem,
@@ -539,11 +546,16 @@ class VoiceTestFramework:
                     if 'type' not in step:
                         desc = step.get('description', '')
                         if '语音输入' in desc or '唤醒' in desc:
-                            step['type'] = 'voice_output'  # TTS播报模拟用户输入
+                            step['type'] = 'voice_input'  # 模拟用户语音输入
                         elif '播报' in desc or 'TTS' in desc:
-                            step['type'] = 'voice_verify'
+                            step['type'] = 'voice_output'
                         else:
                             step['type'] = 'action'
+                    else:
+                        desc = step.get('description', '')
+                        if step['type'] == 'voice_output' and ('语音输入' in desc or '唤醒' in desc or '免唤醒' in desc):
+                            logger.warning(f"检测到可能错误的步骤类型: 将 '{step['name']}' 从 voice_output 修正为 voice_input")
+                            step['type'] = 'voice_input'
                     
                     # ========== 关键修改：将验证配置附加到步骤 ==========
                     if validation:
@@ -593,6 +605,24 @@ class VoiceTestFramework:
             return None   
     def validate_and_fix_test_case(self, test_case: Dict, file_path: Path = None) -> Dict:
         """验证并修复测试用例格式"""
+        def normalize_step_type(step: Dict) -> str:
+            desc = step.get('description', '') or ''
+            desc = desc if isinstance(desc, str) else str(desc)
+            step_type = step.get('type', '') or ''
+            if step_type == 'voice_output' and any(keyword in desc for keyword in ['语音输入', '唤醒', '免唤醒', '说']):
+                logger.warning(f"检测到可能错误的步骤类型: 将 '{step.get('name', '')}' 从 voice_output 修正为 voice_input")
+                return 'voice_input'
+            if step_type == 'voice_input' and any(keyword in desc for keyword in ['播报', 'TTS', '语音输出']):
+                logger.warning(f"检测到可能错误的步骤类型: 将 '{step.get('name', '')}' 从 voice_input 修正为 voice_output")
+                return 'voice_output'
+            if not step_type:
+                if any(keyword in desc for keyword in ['语音输入', '唤醒', '免唤醒', '说']):
+                    return 'voice_input'
+                if any(keyword in desc for keyword in ['播报', 'TTS', '语音输出']):
+                    return 'voice_output'
+                return 'wait'
+            return step_type
+
         # 确保必要字段存在
         if 'case_id' not in test_case or not test_case['case_id']:
             test_case['case_id'] = file_path.stem if file_path else f"case_{datetime.now().strftime('%Y%m%d%H%M%S')}"
@@ -606,6 +636,22 @@ class VoiceTestFramework:
         if not isinstance(test_case['steps'], list):
             test_case['steps'] = []
         
+        # 如果仍然使用 step_validation_pairs，则转换到 steps
+        if not test_case['steps'] and test_case.get('step_validation_pairs'):
+            steps = []
+            for idx, pair in enumerate(test_case.get('step_validation_pairs', [])):
+                if not isinstance(pair, dict):
+                    continue
+                step = pair.get('step', {}) if isinstance(pair.get('step', {}), dict) else {}
+                validation = pair.get('validation', {}) if isinstance(pair.get('validation', {}), dict) else {}
+                if 'name' not in step or not step.get('name'):
+                    step['name'] = f'步骤{idx+1}'
+                step['type'] = normalize_step_type(step)
+                if validation:
+                    step['validation_config'] = validation
+                steps.append(step)
+            test_case['steps'] = steps
+        
         # 验证并修复每个步骤
         fixed_steps = []
         for i, step in enumerate(test_case['steps']):
@@ -616,18 +662,155 @@ class VoiceTestFramework:
                     'time': 1
                 }
             
-            if 'name' not in step:
+            if 'name' not in step or not step['name']:
                 step['name'] = f'步骤{i+1}'
             
-            if 'type' not in step:
-                step['type'] = 'wait'
+            step['type'] = normalize_step_type(step)
             
             fixed_steps.append(step)
         
         test_case['steps'] = fixed_steps
         
         return test_case
-    
+
+    def _normalize_test_case_dict(self, test_case: Dict) -> Tuple[Dict, bool]:
+        """将包含 step_validation_pairs 的用例转换为标准 steps 格式"""
+        changed = False
+        if not isinstance(test_case, dict):
+            return test_case, False
+
+        def normalize_step(step: Dict, idx: int) -> Dict:
+            if not isinstance(step, dict):
+                return {
+                    'name': f'步骤{idx+1}',
+                    'type': 'wait',
+                    'time': 1
+                }
+
+            if 'name' not in step or not step.get('name'):
+                step['name'] = f'步骤{idx+1}'
+
+            step_type = step.get('type', '') or ''
+            desc = step.get('description', '') or ''
+            if not isinstance(desc, str):
+                desc = str(desc)
+
+            if step_type == 'voice_output' and any(keyword in desc for keyword in ['语音输入', '唤醒', '免唤醒', '说']):
+                logger.warning(f"检测到可能错误的步骤类型: 将 '{step['name']}' 从 voice_output 修正为 voice_input")
+                step_type = 'voice_input'
+            elif step_type == 'voice_input' and any(keyword in desc for keyword in ['播报', 'TTS', '语音输出']):
+                logger.warning(f"检测到可能错误的步骤类型: 将 '{step['name']}' 从 voice_input 修正为 voice_output")
+                step_type = 'voice_output'
+            elif not step_type:
+                if any(keyword in desc for keyword in ['语音输入', '唤醒', '免唤醒', '说']):
+                    step_type = 'voice_input'
+                elif any(keyword in desc for keyword in ['播报', 'TTS', '语音输出']):
+                    step_type = 'voice_output'
+                else:
+                    step_type = 'wait'
+
+            step['type'] = step_type
+            return step
+
+        # 转换 step_validation_pairs 结构
+        if test_case.get('step_validation_pairs'):
+            steps = []
+            expected_results = []
+            for idx, pair in enumerate(test_case.get('step_validation_pairs', [])):
+                if not isinstance(pair, dict):
+                    continue
+
+                step = pair.get('step', {}) if isinstance(pair.get('step', {}), dict) else {}
+                validation = pair.get('validation', {}) if isinstance(pair.get('validation', {}), dict) else {}
+                step = normalize_step(step, idx)
+
+                if validation:
+                    step['validation_config'] = validation
+                    expected_results.append({
+                        'type': validation.get('type', 'state'),
+                        'description': validation.get('description', f'步骤{idx+1}验证'),
+                        'expect': validation.get('expect', True)
+                    })
+                else:
+                    expected_results.append({
+                        'type': 'state',
+                        'description': f'步骤{idx+1}执行成功',
+                        'expect': True
+                    })
+
+                steps.append(step)
+
+            if steps:
+                test_case['steps'] = steps
+                test_case['expected_results'] = expected_results
+                test_case.pop('step_validation_pairs', None)
+                changed = True
+
+        # 规范已有 steps
+        if isinstance(test_case.get('steps', []), list):
+            normalized_steps = []
+            for idx, step in enumerate(test_case.get('steps', [])):
+                normalized_steps.append(normalize_step(step, idx))
+            if normalized_steps != test_case.get('steps', []):
+                test_case['steps'] = normalized_steps
+                changed = True
+
+        return test_case, changed
+
+    def convert_test_case_file(self, file_path: Path, backup: bool = True) -> bool:
+        """将单个测试用例文件中的 step_validation_pairs 转换为标准 steps 格式"""
+        try:
+            data = json.loads(file_path.read_text('utf-8'))
+        except Exception as e:
+            logger.error(f"读取文件失败 {file_path}: {e}")
+            return False
+
+        changed = False
+        if isinstance(data, list):
+            normalized_list = []
+            for test_case in data:
+                normalized, item_changed = self._normalize_test_case_dict(test_case)
+                normalized_list.append(normalized)
+                changed = changed or item_changed
+            data = normalized_list
+        elif isinstance(data, dict):
+            data, changed = self._normalize_test_case_dict(data)
+        else:
+            logger.warning(f"跳过无法识别的测试用例类型: {file_path}")
+            return False
+
+        if not changed:
+            logger.info(f"文件已标准化，无需修改: {file_path}")
+            return True
+
+        if backup:
+            backup_path = file_path.with_suffix(file_path.suffix + '.bak')
+            backup_path.write_text(file_path.read_text('utf-8'), 'utf-8')
+            logger.info(f"已创建备份: {backup_path}")
+
+        file_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), 'utf-8')
+        logger.info(f"已转换并保存: {file_path}")
+        return True
+
+    def convert_test_directory(self, test_dir: str, pattern: str = "*.json", recursive: bool = True, backup: bool = True) -> List[Path]:
+        """批量转换目录中的测试用例文件"""
+        test_path = Path(test_dir)
+        if not test_path.exists():
+            logger.error(f"测试目录不存在: {test_dir}")
+            return []
+
+        if recursive:
+            files = list(test_path.rglob(pattern))
+        else:
+            files = list(test_path.glob(pattern))
+
+        converted_files = []
+        for file_path in sorted(files):
+            if self.convert_test_case_file(file_path, backup=backup):
+                converted_files.append(file_path)
+
+        return converted_files
+
     async def run_test_with_retry(self, test_case: Dict, max_retry: int = None) -> Tuple[Optional[TestCaseResult], List[Dict]]:
         """运行测试用例，支持重试"""
         if max_retry is None:
@@ -726,8 +909,8 @@ class VoiceTestFramework:
         
         return final_result, all_attempts
   
-    async def run_test_file_with_retry(self, file_path: Path) -> Optional[TestCaseResult]:
-        """运行单个测试用例文件（支持重试）"""
+    async def run_test_file_with_retry(self, file_path: Path, case_id: str = None) -> Optional[TestCaseResult]:
+        """运行单个测试用例文件（支持指定 case_id 和重试）"""
         if not self.executor:
             logger.error("执行器未初始化")
             return None
@@ -736,7 +919,7 @@ class VoiceTestFramework:
         logger.info(f"加载测试用例: {file_path.name}")
         logger.info(f"{'='*60}")
         
-        test_case = self.load_test_case(file_path)
+        test_case = self.load_test_case(file_path, case_id=case_id)
         if not test_case:
             return None
         
@@ -980,8 +1163,8 @@ class VoiceTestFramework:
                     retry_info = f" [重试{result.retry_count}次]" if hasattr(result, 'retry_count') and result.retry_count > 0 else ""
                     logger.info(f"  ❌ {file.name}{retry_info}")
     
-    async def run_single_file(self, file_path: str) -> Optional[TestCaseResult]:
-        """运行单个测试用例文件"""
+    async def run_single_file(self, file_path: str, case_id: str = None) -> Optional[TestCaseResult]:
+        """运行单个测试用例文件或指定 case_id 的用例"""
         path = Path(file_path)
         
         if not path.exists():
@@ -992,7 +1175,7 @@ class VoiceTestFramework:
             logger.error(f"不支持的文件类型: {path.suffix}")
             return None
         
-        result = await self.run_test_file_with_retry(path)
+        result = await self.run_test_file_with_retry(path, case_id=case_id)
         
         if result:
             logger.info(f"\n结果摘要:")
@@ -1254,6 +1437,10 @@ async def main():
                         help='禁用AI功能')
     parser.add_argument('--sample', action='store_true',
                         help='创建示例测试用例')
+    parser.add_argument('--normalize', action='store_true',
+                        help='批量转换 step_validation_pairs 为标准 steps 格式')
+    parser.add_argument('--no-backup', action='store_true',
+                        help='在转换时不创建备份文件')
     parser.add_argument('--report', type=str,
                         help='报告输出路径')
     parser.add_argument('--stop-on-failure', action='store_true',
@@ -1269,6 +1456,19 @@ async def main():
     if args.sample:
         create_sample_test_cases()
         print("✅ 示例测试用例已创建")
+        return
+
+    if args.normalize:
+        converted = framework.convert_test_directory(
+            args.directory,
+            pattern=args.pattern,
+            recursive=args.recursive,
+            backup=not args.no_backup
+        )
+        print(f"✅ 已转换 {len(converted)} 个文件")
+        if converted:
+            for f in converted:
+                print(f"  - {f}")
         return
     
     # 创建必要的目录

@@ -28,12 +28,12 @@ SERVICE_CONFIG = {
         'asr': {
             'url': os.getenv('ALIYUN_ASR_URL', 'wss://nls-gateway-cn-shanghai.aliyuncs.com/ws/v1'),
             'appkey': os.getenv('ALIYUN_ASR_APPKEY', 'WsUnkzoBhXeeA8ZZ'),
-            'token': os.getenv('ALIYUN_ASR_TOKEN', 'f36abaf834b44f9082ab23813e10f714')
+            'token': os.getenv('ALIYUN_ASR_TOKEN', '2636b7ae34ac409687d53d24316fcba1')
         },
         'tts': {
             'url': os.getenv('ALIYUN_TTS_URL', 'wss://nls-gateway-cn-shanghai.aliyuncs.com/ws/v1'),
             'appkey': os.getenv('ALIYUN_TTS_APPKEY', 'dARdaEToXpSjRMLW'),
-            'token': os.getenv('ALIYUN_TTS_TOKEN', 'f36abaf834b44f9082ab23813e10f714'),
+            'token': os.getenv('ALIYUN_TTS_TOKEN', '2636b7ae34ac409687d53d24316fcba1'),
             'default_voice': os.getenv('ALIYUN_TTS_VOICE', 'xiaoyun')
         }
     },
